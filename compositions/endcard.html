@@ -1,0 +1,21 @@
+<template>
+<style>
+#root{position:absolute;inset:0;background:var(--color-ground);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;}
+#mark{font:900 170px var(--font-display);color:var(--color-ink);letter-spacing:-8px;}
+#name{font:700 32px var(--font-display);color:var(--color-ink);}
+#cta{font:400 22px var(--font-display);color:#5a554e;}
+.accent{color:var(--color-accent);}
+</style>
+<div id="root" data-composition-id="endcard" data-width="1080" data-height="1920">
+  <div id="c-endcard" class="clip" data-start="0" data-duration="3.6">
+    <div id="mark">HF</div>
+    <div id="name">HyperFrames</div>
+    <div id="cta">Make video <span class="accent">from code</span></div>
+  </div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.fromTo("#c-endcard",{scale:0.72,opacity:0},{scale:1,opacity:1,duration:0.5,ease:"expo.out"},0);
+window.__timelines["endcard"]=tl;
+</script>
+</template>

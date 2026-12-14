@@ -1,0 +1,43 @@
+<template>
+<style>
+#root{position:absolute;inset:0;background:var(--color-ground);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;}
+.card{position:relative;width:520px;height:700px;background:#fff;border:1px solid #d8d2c6;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,0.18);overflow:hidden;}
+.card .head{background:var(--color-ink);color:var(--color-ground);padding:14px 20px;font:700 16px Inter;}
+.card .body{padding:20px;font:400 14px "IBM Plex Mono",monospace;color:var(--color-ink);line-height:1.7;white-space:pre;}
+.accent{color:var(--color-accent);font-weight:700;}
+.bar{position:relative;width:520px;height:12px;background:#e8e2d8;border-radius:6px;overflow:hidden;}
+.bar-fill{position:absolute;left:0;top:0;bottom:0;width:0%;background:var(--color-accent);}
+.badge{position:relative;width:340px;height:150px;background:#f3ece1;border:2px solid var(--color-ink);border-radius:16px;display:flex;align-items:center;justify-content:center;font:700 26px var(--font-display);color:var(--color-ink);}
+.mp4{position:relative;width:300px;height:533px;background:#000;border-radius:16px;overflow:hidden;}
+.mp4 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+</style>
+<div id="root" data-composition-id="proof" data-width="1080" data-height="1920">
+  <div id="c-codefile">
+    <div class="card">
+      <div class="head">index.html</div>
+      <div class="body">tl.fromTo(<br><span class="accent">&quot;#headline&quot;</span>,<br>{ opacity: 0 },<br>{ opacity: 1 },<br>0.4<br>);</div>
+    </div>
+  </div>
+  <div id="c-tween">
+    <div class="badge">tween paused</div>
+  </div>
+  <div id="c-render">
+    <div class="bar"><div id="barfill" class="bar-fill"></div></div>
+    <div id="rendertxt" style="font:700 20px var(--font-display);color:var(--color-ink);margin-top:18px;">baking frames&hellip;</div>
+  </div>
+  <div id="c-mp4slide">
+    <div class="mp4">
+      <video id="proof-video" class="clip" muted playsinline data-start="9.6" data-duration="6.4" data-track-index="3" src="assets/video/phone-content.mp4"></video>
+    </div>
+  </div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.fromTo("#c-codefile",{scale:0.55,opacity:0},{scale:1,opacity:1,duration:0.5,ease:"expo.out"},0);
+tl.fromTo("#c-tween",{scale:0.6,opacity:0},{scale:1,opacity:1,duration:0.5,ease:"expo.out"},3.2);
+tl.fromTo("#barfill",{width:"0%"},{width:"100%",duration:3,ease:"power2.inOut"},6.4);
+tl.fromTo("#c-mp4slide",{x:"130%"},{x:"0%",duration:0.75,ease:"power3.out"},9.6);
+tl.fromTo("#c-mp4slide",{scale:0.82},{scale:1,duration:0.4,ease:"expo.out"},10.5);
+window.__timelines["proof"]=tl;
+</script>
+</template>

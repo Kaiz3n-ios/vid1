@@ -1,0 +1,24 @@
+<template>
+<style>
+#root{position:absolute;inset:0;background:var(--color-ground);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:46px;}
+#frame{position:relative;width:700px;height:430px;background:#e8e2d8;border:2px solid var(--color-ink);overflow:hidden;}
+#playhead{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--color-accent);}
+#label{font:700 20px var(--font-display);color:var(--color-ink);letter-spacing:-0.4px;}
+</style>
+<div id="root" data-composition-id="tension" data-width="1080" data-height="1920">
+  <div id="c-tension" class="clip" data-start="0" data-duration="4.8">
+    <div id="frame">
+      <div id="playhead"></div>
+    </div>
+    <div id="label">guessing keyframes</div>
+  </div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.fromTo("#playhead",{x:0},{x:560,duration:1.2,ease:"power2.inOut"},0);
+tl.fromTo("#playhead",{x:560},{x:100,duration:1.2,ease:"power2.inOut",immediateRender:false},1.2);
+tl.fromTo("#playhead",{x:100},{x:520,duration:1.2,ease:"power2.inOut",immediateRender:false},2.4);
+tl.fromTo("#playhead",{x:520},{x:140,duration:1.2,ease:"power2.inOut",immediateRender:false},3.6);
+window.__timelines["tension"]=tl;
+</script>
+</template>
