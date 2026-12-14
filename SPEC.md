@@ -22,9 +22,9 @@ SHOTS:   0-96 (0-3.2 s) hook: finished MP4 playing on phone lying on desk; phone
          96-240 (3.2-8 s) tension: playhead scrubs back and forth over a static frame — the old way guessing keyframes; nothing settles.
          240-336 (8-11.2 s) reveal: title lands, "Code, paused, becomes video", one line, ~10 words, holds still.
          336-816 (11.2-27.2 s) proof: code file sheet opens like a blueprint -> GSAP tween freezes mid-air -> render bakes each paused frame -> MP4 slides out of the screen; one hero move per shot, rest still.
-         816-1056 (27.2-35.2 s) payoff: MP4 playing on phone, moving inside the frame; biggest visual moment, once, 60-80% in; 0.3-0.75 s hold before it.
-         1056-1152 (35.2-38.4 s) claim: one line, "Write it once. Play it forever." accent on "forever", holds at least 2 s.
-         1152-1200 (38.4-40 s) end card: HyperFrames mark carried in and typed, name + call to action, holds 2-3 s.
+         816-1032 (27.2-34.4 s) payoff: MP4 playing on phone, moving inside the frame; biggest visual moment, once, 60-80% in; 0.3-0.75 s hold before it.
+         1032-1128 (34.4-37.6 s) claim: one line, "Write it once. Play it forever." accent on "forever", holds at least 2 s.
+         1128-1200 (37.6-40 s) end card: HyperFrames mark carried in and typed, name + call to action, holds 2-3 s.
 
 BANNED:  black/dark navy void with small floating UI; glow, bloom, neon, lens flares, floating particles; purple/blue or mesh gradients, glass cards; cream-paper-serif-mono-label with numbered pills; everything centred; everything fading and sliding up at once; text moving while read; titles drifting after landing; corner labels, frame borders, HUD decoration; three cards in a row, KPI grids; logo docked in a corner; slow creeping scale on titles; bounce on UI; click rings; every scene entering the same way.
 

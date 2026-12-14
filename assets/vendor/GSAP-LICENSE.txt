@@ -1,0 +1,6 @@
+GSAP 3.12.5
+Copyright (c) 2008-2023 GreenSock, Inc.
+
+Bundled under the GSAP Standard 'no charge' license:
+https://gsap.com/standard-license
+See https://gsap.com/licensing/ for the full terms.

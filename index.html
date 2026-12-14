@@ -3,27 +3,61 @@
   data-composition-variables='[
   {"id":"color-ground","type":"color","label":"Background","default":"#F5EFE6"},
   {"id":"color-ink","type":"color","label":"Text","default":"#1A1F2E"},
-  {"id":"color-accent","type":"color","label":"Accent","default":"#C94F34"},
+  {"id":"color-accent","type":"color","label":"Accent","default":"#B84830"},
   {"id":"font-display","type":"string","label":"Display font","default":"Inter"}
   ]'
 >
   <head>
     <meta charset="utf-8">
     <title>Code desk — how to make a video from code</title>
+    <style>
+      @font-face {
+        font-family: "Inter";
+        src: url("assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "IBM Plex Mono";
+        src: url("assets/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "IBM Plex Mono";
+        src: url("assets/fonts/ibm-plex-mono-latin-700-normal.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 700;
+        font-display: block;
+      }
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        pointer-events: none;
+        opacity: 0.035;
+        mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.72'/%3E%3C/svg%3E");
+      }
+    </style>
   </head>
   <body style="margin:0;background:var(--color-ground);overflow:hidden;">
 
-    <div id="root" data-composition-id="main" data-start="0" data-duration="42" data-width="1080" data-height="1920" style="position:absolute;inset:0;">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="40" data-width="1080" data-height="1920" style="position:absolute;inset:0;">
       <div id="scene-intro"      data-composition-id="intro"      data-composition-src="compositions/intro.html"      data-start="0"      data-duration="3.2" data-track-index="1"></div>
       <div id="scene-tension"    data-composition-id="tension"    data-composition-src="compositions/tension.html"    data-start="3.2"    data-duration="4.8" data-track-index="1"></div>
       <div id="scene-reveal"     data-composition-id="reveal"     data-composition-src="compositions/reveal.html"     data-start="8.0"    data-duration="3.2" data-track-index="1"></div>
       <div id="scene-proof"      data-composition-id="proof"      data-composition-src="compositions/proof.html"      data-start="11.2"   data-duration="16"   data-track-index="1"></div>
-      <div id="scene-payoff"     data-composition-id="payoff"     data-composition-src="compositions/payoff.html"     data-start="27.2"   data-duration="8"   data-track-index="1"></div>
-      <div id="scene-claim"      data-composition-id="claim"      data-composition-src="compositions/claim.html"      data-start="35.2"   data-duration="3.2" data-track-index="1"></div>
-      <div id="scene-endcard"    data-composition-id="endcard"    data-composition-src="compositions/endcard.html"    data-start="38.4"   data-duration="3.6" data-track-index="1"></div>
+      <div id="scene-payoff"     data-composition-id="payoff"     data-composition-src="compositions/payoff.html"     data-start="27.2"   data-duration="7.2" data-track-index="1"></div>
+      <div id="scene-claim"      data-composition-id="claim"      data-composition-src="compositions/claim.html"      data-start="34.4"   data-duration="3.2" data-track-index="1"></div>
+      <div id="scene-endcard"    data-composition-id="endcard"    data-composition-src="compositions/endcard.html"    data-start="37.6"   data-duration="2.4" data-track-index="1"></div>
+      <audio id="film-score" class="clip" src="assets/audio/film-score.mp3" data-start="0" data-duration="40" data-track-index="10" data-volume="0.75" data-fade-in="0.8" data-fade-out="2" data-timeline-role="music"></audio>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="assets/vendor/gsap.min.js"></script>
     <script>window.__timelines["main"]=gsap.timeline({paused:true});</script>
   </body>
 </html>
